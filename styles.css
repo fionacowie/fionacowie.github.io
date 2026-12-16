@@ -228,16 +228,16 @@ main {
 /* ADDED: Softer card headings specifically for home page about section */
 .about .subsection-title {
     font-size: clamp(26px, 2.1vw, 32px); /* INCREASED from 22-26px to 26-32px for better proportion */
-    font-weight: 600; /* Softer than bold but stronger than regular */
+    font-weight: 700; /* Was 600, but only 400/500/700 are loaded, so it already showed as 700 (Dec 2026) */
     font-style: normal; /* Remove italic for softer feel */
     text-transform: none; /* Remove uppercase for sentence case */
     line-height: clamp(1.25, 1.3, 1.35); /* Generous line height for readability */
     letter-spacing: clamp(-0.005em, 0em, 0.005em); /* Subtle spacing for sentence case */
-    margin-bottom: 16px;
+    margin-bottom: 28px; /* Was 16px: a little more than the 20px between paragraphs, so the heading isn't cramped (Dec 2026) */
 }
 
 .case-study-title {
-    font-size: clamp(24px, 2.22vw, 32px);
+    font-size: clamp(26px, 2.1vw, 32px); /* Same as the About and Play card headings (was 24px / 2.22vw) (Dec 2026) */
     font-weight: 500; /* Bumped from 400 to 500 for better hierarchy */
     line-height: clamp(1.25, 1.3, 1.35); /* Improved mobile readability */
     letter-spacing: clamp(-0.005em, 0em, 0.005em); /* Subtle spacing adjustment */
@@ -252,10 +252,11 @@ main {
 }
 
 .hero-paragraph {
-    font-size: clamp(24px, 2.22vw, 32px);
-    font-weight: 500; /* Reduced from 600 to medium weight for better balance */
-    line-height: clamp(1.35, 1.4, 1.45); /* More generous on mobile for readability */
-    letter-spacing: clamp(-0.005em, 0em, 0.005em); /* Subtle spacing for readability */
+    /* Same as .body-text (Dec 2026): HELLO carries the hero, so the intro matches the rest of the page */
+    font-size: clamp(20px, 1.67vw, 24px);
+    font-weight: 400; /* Regular, so the bold phrase stands out and the hero has three text styles: HELLO, regular, bold */
+    line-height: clamp(1.5, 1.6, 1.65);
+    letter-spacing: clamp(0em, 0.005em, 0.01em);
 }
 
 /* Emphasize key phrase within hero paragraph */
@@ -397,11 +398,19 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
     background-color: rgba(246, 243, 239, 0.95);
     backdrop-filter: blur(10px);
     z-index: 100;
-    padding: 24px 0;
-    height: 88px;
+    height: 64px; /* Slimmer bar (was 88px); the same height as the mobile bar */
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+/* Scroll-away bar: slides up out of the way while scrolling down, back as soon as you scroll up (script.js) */
+.main-nav.nav-hidden {
+    transform: translateY(-100%);
 }
 
 .nav-container {
+    width: 100%;
     max-width: 1600px;
     margin: 0 auto;
     padding: 0 40px;
@@ -425,6 +434,7 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
 }
 
 .logo {
+    line-height: 1;
     font-size: clamp(24px, 2.22vw, 32px);
     font-weight: 700;
     text-decoration: none;
@@ -554,7 +564,7 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
 .mobile-nav {
     display: none;
     position: fixed;
-    top: 88px;
+    top: 64px;
     left: 0;
     right: 0;
     background-color: #F6F3EF;
@@ -663,7 +673,7 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
 
 /* Hero Section - Better spacing and height */
 .hero {
-    padding: 88px 0 56px; /* Restored bottom padding for breathing room */
+    padding: 64px 0 56px; /* Top = the bar's height, so the hero card sits right under it */
     position: relative;
     overflow-y: visible; /* Allow content to expand if needed */
 }
@@ -850,6 +860,56 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
         max-height: 90vh;
         overflow-y: hidden;
     }
+
+    /* Home hero: the card itself fits inside that 90vh (minus the section's 64px top and 56px bottom padding),
+       so it is never cut off at the bottom and the text stays centred in the visible card (Dec 2026).
+       On wide but short windows the illustration is cropped a little at the bottom, as before. */
+    .hero .hero-image img {
+        max-height: calc(90vh - 64px);
+        object-position: center top;
+    }
+
+    /* Case study heroes (Dec 2026): on short, wide windows the card was taller than the 90vh cap and the
+       bottom, with "View PDF", was cut off. Here the card fits inside the cap instead: the image is capped
+       like the home hero's (minus the section's 88px top padding), and the spaces between the text blocks
+       shrink on short windows only (56px gaps and 60px padding as before from about 960px tall; 35px and 36px
+       at 800px tall). Tall windows look exactly as before. */
+    .case-study-hero .hero-image img {
+        max-height: calc(90vh - 88px);
+    }
+
+    .case-study-hero .hero-text {
+        gap: clamp(24px, min(4vw, 13.125vh - 70px), 56px);
+        padding-top: clamp(32px, 15vh - 84px, 60px);
+        padding-bottom: clamp(32px, 15vh - 84px, 60px);
+    }
+
+    .case-study-hero .pdf-link {
+        margin-top: clamp(24px, min(4vw, 13.125vh - 70px), 56px);
+    }
+}
+
+/* Play Section (the cards inside have their own CSS, e.g. postcard.css) */
+.play {
+    padding: 56px 0;
+    scroll-margin-top: 40px; /* "Back" from postcard.html lands on index.html#play below the fixed nav */
+}
+
+.play-cards {
+    display: grid;
+    gap: 40px; /* Same spacing as the case study and about cards */
+}
+
+@media (max-width: 900px) {
+    .play-cards {
+        gap: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .play-cards {
+        gap: 24px;
+    }
 }
 
 /* Case Studies Section */
@@ -1029,11 +1089,16 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
 }
 
 .standard-card .card-content {
-    padding: 60px 88px; /* Increased from 40px to 88px */
+    padding: 88px; /* Same space top and bottom as at the sides (was 60px 88px) */
     display: flex;
     flex-direction: column;
     justify-content: center;
     text-align: left; /* Left-aligned text like hero cards */
+}
+
+/* The last paragraph in an about card adds no extra space at the bottom, so top and bottom match */
+.standard-card .body-text:last-child {
+    margin-bottom: 0;
 }
 
 /* Case Study Content */
@@ -1357,6 +1422,18 @@ body.case-study-page:has(.case-study-hero [src*="cs2-cover"]) .focus-text:hover 
         max-height: 600px;
         overflow: hidden; /* Apply constraint only on large screens where it improves UX */
     }
+
+    /* About cards grow with their text: the 600px cap above is for the case study cards only
+       (with longer copy it was eating the about cards' top and bottom padding) */
+    .standard-card .card-content {
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* ...and their images fill the card's full height, so the profile photo sits centred against the text */
+    .standard-card .card-image img {
+        max-height: none;
+    }
     
     .card-link {
         min-height: 400px; /* Minimum height for proper proportions on large screens */
@@ -1398,7 +1475,7 @@ body.case-study-page:has(.case-study-hero [src*="cs2-cover"]) .focus-text:hover 
         min-height: auto; /* Remove minimum height constraint */
         max-height: none; /* Remove maximum height constraint */
         overflow: visible; /* Allow content to expand */
-        padding: 50px 75px; /* Proportionally reduced from 88px */
+        padding: 75px; /* Proportionally reduced from 88px, same top/bottom as sides */
     }
     
     /* Case study specific padding adjustments */
@@ -1448,7 +1525,7 @@ body.case-study-page:has(.case-study-hero [src*="cs2-cover"]) .focus-text:hover 
         min-height: auto; /* Remove minimum height constraint */
         max-height: none; /* Remove maximum height constraint */
         overflow: visible; /* Allow content to expand */
-        padding: 40px 60px; /* Proportionally reduced from 88px */
+        padding: 60px; /* Proportionally reduced from 88px, same top/bottom as sides */
     }
     
     /* Case study specific padding adjustments */
@@ -1480,8 +1557,7 @@ body.case-study-page:has(.case-study-hero [src*="cs2-cover"]) .focus-text:hover 
 
 @media (max-width: 768px) {
     .main-nav {
-        padding: 16px 0; /* Decrease from 24px to 16px */
-        height: 64px; /* Decrease from 88px to 64px */
+        height: 64px; /* Same as desktop */
     }
 
     .mobile-nav {
@@ -1664,7 +1740,7 @@ body.case-study-page:has(.case-study-hero [src*="cs2-cover"]) .focus-text:hover 
     }
     
     .standard-card .card-content {
-        padding: 40px 24px; /* Mobile padding */
+        padding: 48px 24px; /* Mobile padding (was 40px top/bottom) */
         text-align: left; /* Keep left alignment on mobile for about cards */
         min-height: auto; /* Remove minimum height constraint */
         max-height: none; /* Remove maximum height constraint */
@@ -1736,7 +1812,7 @@ body.case-study-page:has(.case-study-hero [src*="cs2-cover"]) .focus-text:hover 
     }
     
     .standard-card .card-content {
-        padding: 32px 20px; /* Smaller mobile padding */
+        padding: 40px 20px; /* Smaller mobile padding (was 32px top/bottom) */
         min-height: auto; /* Ensure no height constraints */
         max-height: none;
         overflow: visible;
@@ -1842,5 +1918,32 @@ body.case-study-page:has(.case-study-hero [src*="cs2-cover"]) .focus-text:hover 
     
     .hero {
         padding-top: 0;
+    }
+}
+
+/* HELLO colour animation (Dec 2026): HELLO starts solid deep coral (so it looks fully loaded), then a band of
+   light coral sweeps across from the left and settles at the O, leaving the usual deep-to-light HELLO.
+   One gradient (usual HELLO | light band | solid deep coral) slides left to right, once.
+   On top sits the Play cards' grain: --pb-grain-soft, the one-pixel noise tile pencilbox.js makes
+   (32% strength, blended soft-light, as on the Play band). It stays still while the colour slides.
+   If the tile isn't there, HELLO simply shows without grain.
+   Pure CSS, plays once, off for reduced motion. */
+.hero-title {
+    background-image: var(--pb-grain-soft, none), linear-gradient(90deg, #FF5D3C 0%, #FCA098 38.5%, #FF5D3C 61.5%, #FF5D3C 100%);
+    background-size: var(--pb-grain-size, 160px) var(--pb-grain-size, 160px), 260% 100%;
+    background-position: 0 0, 0% 0;
+    background-blend-mode: soft-light, normal;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: hello-sweep 3s ease-in-out 0.4s backwards;
+}
+
+@keyframes hello-sweep {
+    from { background-position: 0 0, 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-title {
+        animation: none;
     }
 }

@@ -5,22 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fiona Cowie - Product Designer</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>✨</text></svg>">
-    <meta name="description" content="Fiona Cowie, product designer crafting thoughtful, purpose-driven digital experiences. Helping teams bring ideas to life from concept to launch.">
+    <meta name="description" content="Fiona Cowie, product designer in Leith, Edinburgh, helping teams bring ideas to life from concept to launch.">
     
     <!-- Social sharing meta tags -->
     <meta property="og:title" content="Fiona Cowie - Product Designer">
-    <meta property="og:description" content="Product designer crafting thoughtful, purpose-driven digital experiences. Helping teams bring ideas to life from concept to launch.">
+    <meta property="og:description" content="Product designer in Leith, Edinburgh, helping teams bring ideas to life from concept to launch.">
     <meta property="og:image" content="https://fionacowie.github.io/images/home-hero.png">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Fiona Cowie - Product Designer">
-    <meta name="twitter:description" content="Product designer crafting thoughtful, purpose-driven digital experiences.">
+    <meta name="twitter:description" content="Product designer in Leith, Edinburgh, helping teams bring ideas to life from concept to launch.">
     <meta name="twitter:image" content="https://fionacowie.github.io/images/home-hero.png">
     
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="postcard.css">
+    <link rel="stylesheet" href="pencilbox.css?v=2026-12-07b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Flamenco:wght@300&family=Jost:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
     
 <!-- Set initial page position for transitions BEFORE page renders -->
 <script>
@@ -70,9 +72,9 @@
             
             <!-- Desktop Navigation -->
             <ul class="nav-menu desktop-nav" role="list">
+                <li><a href="#play" class="nav-link" data-section="play" data-text="Play">Play</a></li>
                 <li><a href="#case-studies" class="nav-link" data-section="case-studies" data-text="Case studies">Case studies</a></li>
                 <li><a href="#about" class="nav-link" data-section="about" data-text="About me">About me</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact" data-text="Get in touch">Get in touch</a></li>
             </ul>
 
             <!-- Mobile Navigation Toggle -->
@@ -84,9 +86,9 @@
 
             <!-- Mobile Navigation Menu -->
             <ul class="nav-menu mobile-nav" id="mobile-nav" role="list">
+                <li><a href="#play" class="nav-link" data-section="play" data-text="Play">Play</a></li>
                 <li><a href="#case-studies" class="nav-link" data-section="case-studies" data-text="Case studies">Case studies</a></li>
                 <li><a href="#about" class="nav-link" data-section="about" data-text="About me">About me</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact" data-text="Get in touch">Get in touch</a></li>
             </ul>
         </div>
     </nav>
@@ -97,15 +99,50 @@
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-image">
-                        <img src="images/home-hero.png" alt="Stylised head silhouette filled with images symbolising my creative journey, including design tools, sunburst and speech bubbles in blue, coral and pink tones. Includes handwritten text that reads'craft with purpose', 'journey with curiosity' and 'design with delight'.">
+                        <img src="images/home-hero.png" alt="Stylised head silhouette filled with images symbolising my creative journey, including design tools, sunburst and speech bubbles in blue, coral and pink tones. Includes handwritten text that reads 'craft with purpose', 'journey with curiosity' and 'design with delight'.">
                     </div>
                     <div class="hero-text">
                         <h1 id="hero-title" class="hero-title">HELLO</h1>
-                        <p class="hero-paragraph">I'm Fiona, a product designer crafting thoughtful, purpose-driven digital experiences. I design with curiosity, helping teams <strong>bring ideas to life</strong> from concept to launch.</p>
+                        <p class="hero-paragraph">I'm Fiona, a product designer living in Leith, Edinburgh. I design with curiosity and love helping teams <strong>bring purpose-driven ideas to life</strong> from concept to launch.</p>
+                        <p class="hero-paragraph">I enjoy learning, exploring and creating. I designed and built this site from scratch, and I'm now having fun dreaming up playful possibilities for my illustrations.</p>
                     </div>
                 </div>
             </div>
             
+            <!-- Stylistic Divider -->
+            <div class="stylistic-divider" aria-hidden="true">
+                <div class="divider-icon"></div>
+                <div class="divider-line"></div>
+            </div>
+        </section>
+
+        <!-- Play Section -->
+        <section id="play" class="play" aria-labelledby="play-title">
+            <div class="container">
+                <h2 id="play-title" class="section-title">PLAY</h2>
+
+                <div class="play-cards">
+                    <!-- Pencil Box (built by pencilbox.js, styled by pencilbox.css) -->
+                    <article class="pb-card pb" id="pbCard" aria-labelledby="pbTitle">
+                        <header class="pb-head">
+                            <p class="pb-label">Pencil Box</p>
+                            <h3 class="pb-title" id="pbTitle">Tap the box to open</h3>
+                        </header>
+                        <div data-pencilbox></div>
+                        <p class="pb-bts"><a href="behind-the-scenes-pencil-box.html" class="cta-button" style="margin-top: 0">See behind the scenes</a></p>
+                    </article>
+
+                    <!-- Postcard from Edinburgh (built by postcard.js, styled by postcard.css) -->
+                    <article class="pc-card" aria-labelledby="pc-title">
+                        <div class="pc-head">
+                            <p class="pc-label">Postcard from Edinburgh</p>
+                            <h3 id="pc-title" class="pc-title">Type a message and share</h3>
+                        </div>
+                        <div class="pc-body" data-postcard></div>
+                    </article>
+                </div>
+            </div>
+
             <!-- Stylistic Divider -->
             <div class="stylistic-divider" aria-hidden="true">
                 <div class="divider-icon"></div>
@@ -162,7 +199,8 @@
                         </div>
                         <div class="card-content">
                             <h3 class="subsection-title">My journey into product design</h3>
-                            <p class="body-text">I've journeyed into product design from a background in jewellery design, retail display and running a side business creating and selling my illustrations. Drawing on these experiences, I take a holistic approach that blends aesthetics, design psychology, and strategic thinking. This helps me create designs that balance user needs with business goals, while also honing in on the details that elevate a product and spark joy.</p>
+                            <p class="body-text">I've travelled into product design from a background in jewellery design, retail display and running a side business creating and selling my illustrations. This mix of experience has shaped my approach, letting me step back to take in big-picture strategy and practical usability, while homing in on the details that spark joy.</p>
+                            <p class="body-text">I'm forever curious about design psychology and how products and spaces interact with our senses and emotions. Whether it's for the wearer, customer or viewer, designing experiences for people has always been at the heart of what I do.</p>
                         </div>
                     </article>
 
@@ -172,8 +210,8 @@
                         </div>
                         <div class="card-content">
                             <h3 class="subsection-title">Let's work together!</h3>
-                            <p class="body-text">I love bringing ideas to life on projects that have a positive impact on people's lives and the world around us. From crafting details that make you smile to collaborating on game-changing products, I believe in design that makes a difference.</p>
-                            <p class="body-text">I'd love to connect and explore ideas together ✨</p>
+                            <p class="body-text">I love bringing ideas to life on projects that have a positive impact on people's lives and the world around us. From crafting details that make you smile to collaborating on game-changing products, I care about design that does good.</p>
+                            <p class="body-text">I'm open to full-time and freelance roles, start-ups and creative collaborations. Whether it's giving shape to an early vision or bringing imagination and a thoughtful, user-focused approach to the design process, I'd love to connect and explore ideas together ✨</p>
                             <a href="mailto:fionajcowie@gmail.com" class="cta-button">GET IN TOUCH</a>
                         </div>
                     </article>
@@ -197,12 +235,14 @@
 </p>
                 <p class="footer-copyright">
                     Design, content and illustrations<br>
-                    © Fiona Cowie 2025
+                    © Fiona Cowie 2026
                 </p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script src="postcard.js" defer></script>
+    <script src="pencilbox.js?v=2026-12-07a" defer></script>
 </body>
 </html>

@@ -1,0 +1,209 @@
+/* =====================================================================================================
+   PROJECT PAGES: the shared template for behind-the-scenes pages (and, later, the case studies). Loaded after
+   styles.css; only what styles.css doesn't already have. Everything is scoped to .pj (classes start pj-).
+   Each page sets its two colours on main[data-page]: the band gradient and the hover pastel (its Play card's).
+   ===================================================================================================== */
+[data-page="pencil-box"] {
+  --pj-band: linear-gradient(240deg, #FFCB45, #FBA9A6 48%, #F98AF2);
+  --pj-hi: linear-gradient(135deg, #CCDCFB 0%, #FFD1F6 60%, #FFEAA6 100%);
+}
+
+.pj {
+  --pj-paper: #F6F3EF;
+  --pj-card: #FBF9F5;
+  --pj-muted: rgba(0, 0, 0, .72);
+  --pj-hair: rgba(0, 0, 0, .14);
+  --pj-coral: #FF5D3C;
+  --pj-t-label: .8125rem;
+  --pj-t-small: .9375rem;
+  --pj-t-lead: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  --pj-t-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.625rem);
+  --pj-t-h1: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem);
+  --pj-col: 900px;
+  --pj-text: 45rem;                                   /* 720 */
+  --pj-gutter: clamp(16px, 4vw, 64px);
+  --pj-block: clamp(36px, 4.5vw, 56px);
+  --pj-section: clamp(80px, 10vw, 144px);
+  --pj-row-gap: clamp(14px, 2vw, 24px);
+  --pj-join: 3px;                                     /* join line and the frame round a joined pair */
+  --pj-strip: 64px;
+  --pj-land: clamp(20px, 2.5vw, 28px);                 /* gap under the menu when a menu link lands */
+  --pj-nav-left: 40px;                                /* the site's back arrow (.case-study-nav) */
+  font-size: 1.125rem; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 768px) { .pj { --pj-nav-left: 16px; } }
+@media (max-width: 480px) { .pj { --pj-nav-left: 12px; } }
+/* the back arrow sits centred in the section strip once that sticks to the top */
+.pj-page .case-study-nav { top: 8px; }
+@media (max-width: 768px) { .pj-page .case-study-nav { top: 12px; } }   /* the arrow is 40px there */
+
+.pj h1, .pj h2 { font-weight: 400; text-wrap: balance; }
+.pj h1 b, .pj h2 b { font-weight: 700; }
+.pj p, .pj figcaption { text-wrap: pretty; }
+.pj img, .pj video { display: block; max-width: 100%; height: auto; }
+.pj-label { font-size: var(--pj-t-label); font-weight: 700; font-style: italic; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; }
+
+/* column: 900px for images, 720px for text */
+.pj-col { width: 100%; max-width: calc(var(--pj-col) + 2 * var(--pj-gutter)); margin-inline: auto; padding-inline: var(--pj-gutter); }
+.pj-col--cover { max-width: calc(1264px + 2 * var(--pj-gutter)); }
+.pj-text { max-width: var(--pj-text); font-size: var(--pj-t-lead); line-height: 1.5; }   /* Large text */
+
+/* gradient band + grain (the Play bands' recipe: seeded tile, soft light .32, one grain per screen pixel; tile set by the page script) */
+.pj-grad { position: relative; background: var(--pj-band); isolation: isolate; }
+.pj-grad::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--pj-grain, none); background-size: var(--pj-grain-size, 160px);
+  mix-blend-mode: soft-light; opacity: .32;
+}
+
+/* header band */
+.pj-hero { padding-block: max(80px, clamp(56px, 8vw, 112px)) clamp(48px, 6vw, 80px); }
+.pj-hero h1 { margin-top: 20px; font-size: var(--pj-t-h1); line-height: 1.06; letter-spacing: -0.02em; }
+.pj-hero h1 b { display: block; }
+.pj-facts { margin-top: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid #000; }
+.pj-facts > div { padding: 14px 20px 0 0; }
+.pj-facts > div + div { padding-left: 20px; border-left: 1px solid rgba(0, 0, 0, .28); }
+.pj-facts dd { margin-top: 4px; font-size: var(--pj-t-small); line-height: 1.5; }
+.pj-facts a { color: inherit; }
+.pj-cover { padding-top: clamp(36px, 5vw, 64px); }
+
+/* section strip: sticky, scrolls sideways on phones, clears the site's back arrow */
+.pj-strip {
+  position: sticky; top: 0; z-index: 20; margin-top: var(--pj-block); height: var(--pj-strip);
+  background: color-mix(in srgb, var(--pj-paper) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-block: 1px solid var(--pj-hair);
+}
+.pj-strip__in {
+  height: 100%; display: flex; align-items: center;
+  padding-left: max(var(--pj-gutter) + max(0px, (100% - var(--pj-col) - 2 * var(--pj-gutter)) / 2), var(--pj-nav-left) + 60px);
+  padding-right: max(var(--pj-gutter), (100% - var(--pj-col)) / 2);
+}
+.pj-strip ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.pj-strip ol::-webkit-scrollbar { display: none; }
+.pj-strip a { display: block; white-space: nowrap; text-decoration: none; font-size: var(--pj-t-small); font-weight: 500; color: var(--pj-muted); padding: 5px 12px; transition: background .2s ease, color .2s ease; }
+.pj-strip a span { margin-right: 6px; opacity: .7; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .pj-strip a:hover { background: var(--pj-hi); color: #0A1F3A; } }
+.pj-strip a:focus-visible { background: var(--pj-hi); color: #0A1F3A; outline-offset: -2px; }
+.pj-strip a.is-active { background: var(--pj-hi); color: #0A1F3A; font-weight: 700; }
+.pj-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--pj-coral); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* sections */
+/* menu links and #links land with the section label a comfortable gap under the menu (the section's top padding is skipped) */
+.pj-section { padding-top: var(--pj-section); scroll-margin-top: calc(var(--pj-strip) + var(--pj-land) - var(--pj-section)); }
+.pj-section .pj-col > * + * { margin-top: 1em; }
+.pj-section .pj-col > .pj-block, .pj-section .pj-col > .pj-block + * { margin-top: var(--pj-block); }
+.pj-kicker { border-top: 1px solid #000; padding-top: 10px; }
+.pj-kicker span { margin-right: .6em; font-variant-numeric: tabular-nums; }
+.pj-section h2 { font-size: var(--pj-t-h2); line-height: 1.15; letter-spacing: -0.012em; max-width: 22ch; }
+.pj-section .pj-col > .pj-kicker + h2 { margin-top: clamp(24px, 3vw, 40px); }
+
+/* images and videos */
+.pj figure { display: grid; gap: 10px; align-content: start; }
+.pj figcaption { font-size: var(--pj-t-small); line-height: 1.5; color: var(--pj-muted); max-width: var(--pj-text); }
+.pj-media { position: relative; overflow: hidden; background: var(--pj-card); }
+.pj-media > img, .pj-media > video { width: 100%; }
+.pj-media.is-thick { border: var(--pj-join) solid #000; }
+/* a video cropped to its saved shape: the frame has the shape, the video is placed inside it */
+.pj-media.is-framed, .pj-media.is-video { aspect-ratio: var(--frame); }
+/* every video reaches 2px past its box on every side, and the box is its own layer so the box and the video it clips scroll as
+   one piece. Browsers soften a scaled video's outer pixels against what's behind them (light in Chrome, dark in iOS Safari,
+   where it flickered while scrolling), so those pixels must stay outside the box */
+.pj-media.is-video > video { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); max-width: none; object-fit: cover; }
+.pj-media:has(> video) { background: none; transform: translateZ(0); }
+/* iOS Safari still showed a fine line flickering grey to black round the videos (4 Dec): clip with clip-path as well as
+   overflow (Safari clips a playing video more reliably that way), and paint a 2px frame of the page cream over the
+   video's very edge, so no edge pixel can show whatever Safari does with it */
+.pj-media.is-video, .pj-media.is-framed { clip-path: inset(0); }
+.pj-media.is-video::after, .pj-media.is-framed::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 2px var(--pj-paper); }
+.pj-media.is-framed > video { position: absolute; max-width: none; object-fit: cover; }   /* size and position set on the video */
+/* no caption: the next block sits as close as the images in a row */
+.pj-section .pj-col > [data-nocap] + .pj-block { margin-top: var(--pj-row-gap); }
+
+/* Seam / Diagonal pairs: two images in one framed shape, joined by a line */
+.pj-pair__frame { position: relative; aspect-ratio: var(--pair); overflow: hidden; background: #000; border: var(--pj-join) solid #000; }
+.pj-pair__half { position: absolute; top: 0; bottom: 0; }
+.pj-pair__half > .pj-media { position: absolute; inset: 0; }
+.pj-pair__half > .pj-media > img { width: 100%; height: 100%; object-fit: cover; }
+.pj-pair__half > .pj-media > video { width: 100%; height: 100%; object-fit: cover; }
+.pj-pair__line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+.pj-pair__line line { stroke: #000; stroke-width: var(--pj-join); }
+/* stack on phones: the halves one above the other, each framed, keeping their desktop shape and crop */
+@media (max-width: 600px) {
+  .pj-pair[data-stack] .pj-pair__frame { aspect-ratio: auto; overflow: visible; display: grid; gap: 16px; background: none; border: 0; }
+  .pj-pair[data-stack] .pj-pair__half { position: relative; left: auto !important; width: auto !important; clip-path: none !important; }
+  .pj-pair[data-stack] .pj-pair__half > .pj-media { position: relative; inset: auto; aspect-ratio: var(--box); border: var(--pj-join) solid #000; }
+  .pj-pair[data-stack] .pj-pair__line { display: none; }
+}
+
+/* rows of 2, 3 and 5 */
+.pj-row { display: grid; gap: var(--pj-row-gap); align-items: start; }
+.pj-row > figcaption { grid-column: 1 / -1; margin-top: -4px; }       /* one caption for the whole row */
+.pj-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pj-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pj-row--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pj-row--5 figcaption b { display: block; color: #000; }
+
+/* buttons: the site's .cta-button, in a row */
+.pj-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.pj-buttons .cta-button { margin-top: 0; }
+
+/* pause button on each video: always shown on phones (slightly see-through); on laptops only while the pointer is over the
+   video, when it has keyboard focus, or once the video is paused. Same square style as the speaker button */
+.pj-pause {
+  all: unset; box-sizing: border-box; position: absolute; right: 10px; bottom: 10px; z-index: 3;
+  width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
+  background: rgba(246, 243, 239, .82); color: #000; border: 1.5px solid #000;
+  opacity: .8; transition: opacity .2s ease, background .2s ease;
+}
+.pj-pause svg { width: 18px; height: 18px; }
+.pj-pause .pj-i-play, .pj-pause.is-paused .pj-i-pause { display: none; }
+.pj-pause.is-paused .pj-i-play { display: inline; }
+@media (hover: hover) {
+  .pj-pause { opacity: 0; }
+  .pj-media:hover > .pj-pause, .pj-pause:focus-visible, .pj-pause.is-paused { opacity: 1; }
+  .pj-pause:hover { background: var(--pj-hi); }
+}
+.pj-pause:focus-visible { outline: 2px solid var(--pj-coral); outline-offset: 2px; }
+.pj-media.is-pausable { cursor: pointer; }                              /* the whole video pauses / plays on click */
+.pj-sound ~ .pj-pause { right: 52px; }
+/* phones (always visible): smaller and quieter, so it doesn't dominate the shallow 32:9 videos; the tap area stays 44px */
+@media (hover: none) {
+  .pj-pause { width: 28px; height: 28px; right: 6px; bottom: 6px; opacity: 1; color: rgba(0, 0, 0, .7);
+              background: rgba(246, 243, 239, .72); border: 1px solid rgba(0, 0, 0, .3); }
+  .pj-pause::before { content: ""; position: absolute; inset: -8px; }
+  .pj-pause svg { width: 14px; height: 14px; }
+  .pj-pause.is-paused { color: #000; border-color: rgba(0, 0, 0, .55); }
+  .pj-sound ~ .pj-pause { right: 40px; }
+}
+
+/* speaker button, for a video marked data-sound (the bird video): the same square as the pause button, always visible
+   (it says the video has sound); the pause button sits to its left */
+.pj-sound { all: unset; box-sizing: border-box; position: absolute; right: 10px; bottom: 10px; z-index: 3; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
+            background: rgba(246, 243, 239, .82); color: #000; border: 1.5px solid #000; }
+.pj-sound svg { width: 20px; height: 20px; }
+@media (hover: hover) { .pj-sound:hover { background: var(--pj-hi); } }
+.pj-sound:focus-visible { outline: 2px solid var(--pj-coral); outline-offset: 2px; }
+.pj-sound[aria-pressed="false"] .pj-sound__on, .pj-sound[aria-pressed="true"] .pj-sound__off { display: none; }
+@media (hover: none) {
+  .pj-sound { width: 28px; height: 28px; right: 6px; bottom: 6px; color: rgba(0, 0, 0, .7); background: rgba(246, 243, 239, .72); border: 1px solid rgba(0, 0, 0, .3); }
+  .pj-sound::before { content: ""; position: absolute; inset: -8px; }
+  .pj-sound svg { width: 16px; height: 16px; }
+  .pj-sound[aria-pressed="true"] { color: #000; border-color: rgba(0, 0, 0, .55); }
+}
+
+/* phones */
+@media (max-width: 760px) {
+  .pj-row--3 { grid-template-columns: 1fr; }
+  .pj-row--3[data-keep] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pj-row--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pj-facts { grid-template-columns: 1fr; }
+  .pj-facts > div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(0, 0, 0, .2); margin-top: 12px; }
+  .pj-section .pj-col > [data-keep][data-nocap] + .pj-block { margin-top: 8px; }
+}
+@media (max-width: 520px) {
+  .pj-row--2 { grid-template-columns: 1fr; }
+  .pj-row--2[data-keep] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  [data-keep] figcaption { font-size: .8125rem; }
+}

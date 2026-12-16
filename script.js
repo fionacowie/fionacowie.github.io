@@ -22,6 +22,11 @@
     }
 })();
 
+// Arriving at a #section from another page (e.g. back from a project page): land there straight away,
+// not with a smooth scroll down from the top. Smooth scrolling is switched back on once the page has loaded.
+const arrivingAtHash = !!window.location.hash;
+if (arrivingAtHash) document.documentElement.style.scrollBehavior = 'auto';
+
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all functionality
     initNavigation();
@@ -31,7 +36,43 @@ document.addEventListener('DOMContentLoaded', function() {
     initKeyboardNavigation();
     initPageTransitions();
     handlePageEntrance();
+    initScrollAwayNav();
 });
+
+// Scroll-away bar: hide the top bar while scrolling down, show it again on any scroll up (and always near the top)
+function initScrollAwayNav() {
+    const nav = document.querySelector('.main-nav');
+    if (!nav) return;
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function update() {
+        ticking = false;
+        const y = window.scrollY;
+        const menuOpen = document.querySelector('.mobile-nav-toggle[aria-expanded="true"]');
+        const focusInNav = !!nav.querySelector(':focus-visible'); // keyboard focus only
+        if (y < nav.offsetHeight || menuOpen || focusInNav) {
+            nav.classList.remove('nav-hidden');
+        } else if (y > lastY + 4) {
+            nav.classList.add('nav-hidden');      // scrolling down
+        } else if (y < lastY - 4) {
+            nav.classList.remove('nav-hidden');   // scrolling up
+        }
+        if (Math.abs(y - lastY) > 4) lastY = y;
+    }
+
+    window.addEventListener('scroll', function() {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+    }, { passive: true });
+
+    // keyboard users tabbing into the bar always see it
+    nav.addEventListener('focusin', function() {
+        nav.classList.remove('nav-hidden');
+    });
+}
 
 // Page Transitions functionality - ENHANCED WITH BETTER STATE MANAGEMENT
 function initPageTransitions() {
@@ -122,7 +163,7 @@ function initPageTransitions() {
     });
 
     // Intercept back-to-home links on case study pages
-    const backHomeLinks = document.querySelectorAll('a[href*="index.html"], .back-home');
+    const backHomeLinks = document.querySelectorAll('a[href*="index.html"]:not([data-no-slide]), .back-home:not([data-no-slide])');
     backHomeLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             if (e.isTrusted && !isTransitioning && !e.defaultPrevented) {
@@ -379,6 +420,9 @@ function initNavigation() {
                 scrollToElement(targetElement);
                 closeMobileMenu();
                 updateActiveNavItem(this);
+                // After a mouse or tap click, let go of focus so the link doesn't stay underlined
+                // (keyboard users keep their focus)
+                if (e.detail > 0) this.blur();
             }
         });
     });
@@ -490,8 +534,10 @@ function scrollToElement(element) {
         const extraOffset = window.innerHeight * 0.3; // Match the scroll spy threshold
         targetPosition = element.offsetTop - navHeight - 8 - extraOffset;
     } else {
-        // For other sections, align section title bottom with nav bottom
-        targetPosition = element.offsetTop - navHeight - 8;
+        // For other sections, align section title bottom with nav bottom.
+        // Scrolling down hides the bar (scroll-away nav), so leave a small gap instead of the bar's height.
+        const goingDown = element.offsetTop > window.scrollY;
+        targetPosition = element.offsetTop - (goingDown ? 24 : navHeight + 8);
     }
     
     // Check user's motion preferences
@@ -520,112 +566,59 @@ function scrollToTop() {
     }
 }
 
-// DEBUG VERSION: Scroll spy functionality with console logging
+// Scroll spy: highlight the nav item for the section you're in (Play, Case studies, About me)
 function initScrollSpy() {
     if (!document.querySelector('.main-nav')) return; // Only on home page
-    
+
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link[data-section]');
-    
+
     if (sections.length === 0 || navLinks.length === 0) return;
-    
+
     function updateActiveNavOnScroll() {
-        // FIXED: Dynamically get the current nav height instead of hardcoding
         const navElement = document.querySelector('.main-nav');
-        const navHeight = navElement ? navElement.offsetHeight : 88;
+        const navHeight = navElement ? navElement.offsetHeight : 64;
         const scrollPosition = window.scrollY + navHeight + 50;
-        
-        // DEBUG: Log current values
-        console.log('Nav height:', navHeight);
-        console.log('Current scroll Y:', window.scrollY);
-        console.log('Calculated scroll position:', scrollPosition);
-        
         let currentSection = '';
-        
-        // DEBUG: Log all section positions
-        sections.forEach(section => {
-            console.log(`Section ${section.id}:`, section.offsetTop);
-        });
-        
-        // Check if we're on mobile (where we want contact to be separate)
-        const isMobile = window.innerWidth <= 768;
-        
-        // SPECIAL CASE: Check if we're in the contact section first (all screen sizes)
-        const contactSection = document.querySelector('#contact');
-        if (contactSection) {
-            // FIXED: Adjust threshold for taller screens - if contact section is close to being in view
-            const contactThreshold = contactSection.offsetTop - (window.innerHeight * 0.3); // 30% of viewport height before contact section
-            if (scrollPosition >= contactThreshold) {
-                currentSection = 'contact';
-                console.log('Found current section (contact special case):', currentSection);
+
+        // The most recently passed section that has a nav item
+        const sectionsArray = Array.from(sections).reverse();
+        for (const section of sectionsArray) {
+            if (!document.querySelector(`.nav-link[data-section="${section.id}"]`)) continue;
+            if (scrollPosition >= section.offsetTop) {
+                currentSection = section.id;
+                break;
             }
         }
-        
-        // If we didn't find contact section, proceed with normal detection
-        if (!currentSection) {
-            // FIXED: Find the most recently passed section by iterating in reverse order
-            const sectionsArray = Array.from(sections).reverse();
-            
-            for (const section of sectionsArray) {
-                // Skip contact section since we handled it above
-                if (section.id === 'contact') continue;
-                
-                const sectionTop = section.offsetTop;
-                
-                // If we've scrolled past this section's top, it's our current section
-                if (scrollPosition >= sectionTop) {
-                    currentSection = section.getAttribute('id');
-                    console.log('Found current section:', currentSection);
-                    break; // Stop at the first (most recent) section we find
-                }
-            }
+
+        // At the very bottom of the page, the last section (About me) is the current one
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            currentSection = 'about';
         }
-        
-        // If we're at the very top, don't highlight anything
+
+        // At the very top, don't highlight anything
         if (window.scrollY < 50) {
             currentSection = '';
-            console.log('At top, clearing section');
         }
-        
-        console.log('Final current section:', currentSection);
-        
-        // Clear all active states first - this ensures only one is ever active
-        // FIXED: Clear both desktop AND mobile nav links
-        const allNavLinks = document.querySelectorAll('.nav-link[data-section]');
-        allNavLinks.forEach(link => {
-            link.classList.remove('active');
-            link.removeAttribute('aria-current');
-            // ADDED: Force remove any stuck focus/hover states
-            link.blur();
-        });
-        
-        // Set active state for the single current section
-        if (currentSection) {
-            // FIXED: Apply active class to BOTH desktop and mobile nav links
-            const activeLinks = document.querySelectorAll(`.nav-link[data-section="${currentSection}"]`);
-            activeLinks.forEach(activeLink => {
-                console.log('Setting active link for:', currentSection, activeLink);
-                activeLink.classList.add('active');
-                activeLink.setAttribute('aria-current', 'page');
-            });
-            
-            if (activeLinks.length === 0) {
-                console.log('Could not find any nav links for section:', currentSection);
+
+        // Only one item active at a time, on both the desktop and mobile menus
+        navLinks.forEach(link => {
+            const isActive = link.dataset.section === currentSection;
+            link.classList.toggle('active', isActive);
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
             }
-        }
-        
-        console.log('---');
+        });
     }
-    
-    // UPDATED: Reduced throttling for more responsive updates
+
     let scrollTimeout;
     window.addEventListener('scroll', function() {
-        if (scrollTimeout) {
-            clearTimeout(scrollTimeout);
-        }
+        clearTimeout(scrollTimeout);
         scrollTimeout = setTimeout(updateActiveNavOnScroll, 5);
-    });
-    
+    }, { passive: true });
+
     // Initial call
     updateActiveNavOnScroll();
 }
@@ -739,8 +732,14 @@ function handleMotionPreferences() {
         }
     }
     
-    // Initial check
-    updateMotionPreferences(prefersReducedMotion);
+    // Initial check (after the landing jump when arriving at a #section)
+    if (arrivingAtHash && document.readyState !== 'complete') {
+        window.addEventListener('load', function() {
+            setTimeout(function() { updateMotionPreferences(prefersReducedMotion); }, 300);
+        });
+    } else {
+        updateMotionPreferences(prefersReducedMotion);
+    }
     
     // Listen for changes
     prefersReducedMotion.addEventListener('change', updateMotionPreferences);

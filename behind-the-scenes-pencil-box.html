@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind the scenes: Pencil Box - Fiona Cowie</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>✨</text></svg>">
+    <meta name="description" content="A look behind the scenes at how I created my interactive magic pencil box, a project where analogue play met digital play.">
+
+    <!-- Social sharing meta tags -->
+    <meta property="og:title" content="Behind the scenes: Pencil Box - Fiona Cowie">
+    <meta property="og:description" content="A look behind the scenes at how I created my interactive magic pencil box, a project where analogue play met digital play.">
+    <meta property="og:image" content="https://fionacowie.github.io/images/pencil-box/pencil-box-share.jpg">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Behind the scenes: Pencil Box">
+    <meta name="twitter:description" content="A look behind the scenes at how I created my interactive magic pencil box, a project where analogue play met digital play.">
+    <meta name="twitter:image" content="https://fionacowie.github.io/images/pencil-box/pencil-box-share.jpg">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="project.css?v=2026-12-16a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="videos/pencil-box/pencil-box-cover-poster.jpg">
+</head>
+<body class="case-study-page pj-page">
+    <!-- Skip to main content link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Case Study Navigation -->
+    <nav class="case-study-nav" aria-label="Case study navigation">
+        <div class="nav-container">
+            <a href="index.html#pbCard" class="back-home" data-no-slide aria-label="Back to the Pencil Box on the home page">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="pj" data-page="pencil-box">
+    <header class="pj-hero pj-grad">
+      <div class="pj-col">
+        <p class="pj-label">Behind the scenes</p>
+        <h1><b>Pencil Box</b></h1>
+        <dl class="pj-facts">
+          <div><dt class="pj-label">Made with</dt><dd>Coloured pencil illustrations on paper; vector drawings in Figma; HTML, CSS and JavaScript with Claude</dd></div>
+          <div><dt class="pj-label">When</dt><dd>October–December 2026</dd></div>
+          <div><dt class="pj-label">Try it out</dt><dd><a href="index.html#pbCard" data-no-slide>Open the Pencil Box in Play <span aria-hidden="true">→</span></a></dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="pj-cover">
+      <div class="pj-col pj-col--cover">
+        <div class="pj-media is-video" style="--frame: 1600 / 800"><video class="pj-video" src="videos/pencil-box/pencil-box-cover.mp4" poster="videos/pencil-box/pencil-box-cover-poster.jpg" width="1600" height="800" preload="none" muted loop playsinline aria-label="A decorative pencil box opens to reveal its contents: five pencils and a drawing canvas. The glitter pencil is picked and writes the word hello. The box then closes again."></video></div>
+      </div>
+    </div>
+
+    <nav class="pj-strip" aria-label="Sections">
+      <div class="pj-strip__in"><ol>
+        <li><a href="#pb-origins"><span>1</span>Project origins</a></li>
+        <li><a href="#pb-exploring"><span>2</span>Exploring the idea</a></li>
+        <li><a href="#pb-refining"><span>3</span>Refining the design</a></li>
+        <li><a href="#pb-showcase"><span>4</span>Design showcase</a></li>
+        <li><a href="#pb-future"><span>5</span>Future</a></li>
+      </ol></div>
+      <span class="pj-progress" aria-hidden="true"></span>
+    </nav>
+
+    <section class="pj-section" id="pb-origins" aria-labelledby="pb-origins-h">
+      <div class="pj-col">
+        <p class="pj-label pj-kicker"><span>1.0</span>Project origins</p>
+        <h2 id="pb-origins-h"><b>Pencils and prompts</b></h2>
+      <p class="pj-text">My Pencil Box began life as the convergence of two elements of play: trying out a new set of coloured pencils in my sketchbook, and seeing what I could do in Claude to create animations and interactions with my own digital drawings.<br><br>I wondered if it was possible to create a pencil cursor that draws. It was, which got me onto a whole lot of <i>what ifs</i>. If I could create a pencil that draws, could it make drawings that animate and come to life?</p>
+      <figure class="pj-block pj-pair" data-stack>
+        <div class="pj-pair__frame" style="--pair: 16 / 9">
+          <div class="pj-pair__half" style="left: 0; width: 54.5%; clip-path: polygon(-4px -4px, 100.000% -4px, 83.486% calc(100% + 4px), -4px calc(100% + 4px)); --box: 0.9689"><div class="pj-media"><img src="images/pencil-box/pencil-box-original-drawing.webp" width="980" height="1011" alt="A sketchbook spread of bright coloured pencil drawings, including a decorative tin labelled PENCILS" loading="lazy" decoding="async"></div></div>
+          <div class="pj-pair__half" style="left: 45.5%; width: 54.5%; clip-path: polygon(16.514% -4px, calc(100% + 4px) -4px, calc(100% + 4px) calc(100% + 4px), 0.000% calc(100% + 4px)); --box: 0.9689"><div class="pj-media"><img src="images/pencil-box/pencil-box-starting-prompt.webp" width="980" height="1011" alt="A screenshot of my message to Claude: I&#x27;m wondering would it be possible to make a pencil draw with user control? Maybe like a cursor that draws?" loading="lazy" decoding="async"></div></div>
+          <svg class="pj-pair__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="54.5" y1="0" x2="45.5" y2="100" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <figcaption>My original pencil box drawing and my starting prompt to Claude</figcaption>
+      </figure>
+      <figure class="pj-block">
+        <div class="pj-media is-framed" style="--frame: 32 / 9"><video class="pj-video" src="videos/pencil-box/pencil-box-first-cursor.mp4" poster="videos/pencil-box/pencil-box-first-cursor-poster.jpg" width="1676" height="552" preload="none" muted loop playsinline aria-label="My first pencil cursor drawing a looping line in black" style="width:calc(100.000% + 4px);height:calc(117.104% + 4px);left:calc(0.000% - 2px);top:calc(-8.552% - 2px)"></video></div>
+        <figcaption>And it works! My first pencil cursor, drawing with a simple graphite texture</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="pj-section" id="pb-exploring" aria-labelledby="pb-exploring-h">
+      <div class="pj-col">
+        <p class="pj-label pj-kicker"><span>2.0</span>Exploring the idea</p>
+        <h2 id="pb-exploring-h"><b>Play and possibilities</b></h2>
+      <p class="pj-text">At the back of my mind was a favourite childhood cartoon, Penny Crayon. Penny has a magic set of crayons and anything she draws comes to life. I started to brainstorm ideas for my own box of magic pencils.<br><br>What if I could make a pencil that leaves a trail of sparkling stars, or one that draws a bird that flies away? What could this set of pencils do that ordinary pencils can't?</p>
+      <figure class="pj-block pj-pair" data-stack>
+        <div class="pj-pair__frame" style="--pair: 2 / 1">
+          <div class="pj-pair__half" style="left: 0; width: 50%; clip-path: polygon(-4px -4px, 100.000% -4px, 100.000% calc(100% + 4px), -4px calc(100% + 4px)); --box: 1.0000"><div class="pj-media"><img src="images/pencil-box/pencil-box-notes-app.webp" width="900" height="900" alt="A screenshot from my notes app. The title is &quot;Magic Pencils&quot; and the list reads &quot;Pencil with sound; Bird pencil, bird flies away; Flower pencil, draws a bud and flower grows; Sparkling stars; Bubbles; Waves, water; Gradient, multi colour, rainbow; Torch pencil - lights things up&quot;" loading="lazy" decoding="async"></div></div>
+          <div class="pj-pair__half" style="left: 50%; width: 50%; clip-path: polygon(0.000% -4px, calc(100% + 4px) -4px, calc(100% + 4px) calc(100% + 4px), 0.000% calc(100% + 4px)); --box: 1.0000"><div class="pj-media"><img src="images/pencil-box/pencil-box-doodles.webp" width="771" height="771" alt="Small drawings and notes in biro on paper, including a sketch of a box labelled PENCILS with the word OPEN" loading="lazy" decoding="async"></div></div>
+          <svg class="pj-pair__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <figcaption>Ideas for pencils in my notes app and doodles for an interactive pencil box and other ideas</figcaption>
+      </figure>
+      <p class="pj-text">I wrote a prompt in Claude and got started with some rough prototypes in a playground made up of a drawing canvas and tuning panel. I had lots of fun experimenting with different pencil textures, controls and animations.</p>
+      <figure class="pj-block pj-row pj-row--3" data-keep data-nocap>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-early-rainbow.webp" width="460" height="307" alt="Sample strokes with matching pencils, including a rainbow pencil, a bubbles pencil and a bird silhouette pencil, plus different textured gradient pencils" loading="lazy" decoding="async"></div>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-early-bubbles.webp" width="480" height="320" alt="" loading="lazy" decoding="async"></div>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-early-birds.webp" width="480" height="320" alt="" loading="lazy" decoding="async"></div>
+      </figure>
+      <figure class="pj-block pj-row pj-row--3" data-keep data-nocap>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-early-speckle.webp" width="465" height="310" alt="" loading="lazy" decoding="async"></div>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-early-blue-stroke.webp" width="488" height="325" alt="" loading="lazy" decoding="async"></div>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-early-spray.webp" width="487" height="326" alt="" loading="lazy" decoding="async"></div>
+      </figure>
+      <figure class="pj-block">
+        <div class="pj-media is-framed" style="--frame: 32 / 9"><video class="pj-video" src="videos/pencil-box/pencil-box-stars-pencil.mp4" poster="videos/pencil-box/pencil-box-stars-pencil-poster.jpg" width="1676" height="472" preload="none" muted loop playsinline aria-label="An early stars pencil leaving a trail of uniform gold stars" style="width:calc(109.000% + 4px);height:calc(109.145% + 4px);left:calc(-2.301% - 2px);top:calc(-4.689% - 2px)"></video></div>
+        <figcaption>Some of my early pencil experiments</figcaption>
+      </figure>
+      <p class="pj-text">Through a mix of play and fine-tuning in the playground along with questions to Claude, I gradually shaped the pencil effects I wanted. Three firm favourites began to emerge: stars, bubbles and glitter.</p>
+      <div class="pj-block pj-row pj-row--2">
+        <figure><div class="pj-media"><img src="images/pencil-box/pencil-box-glitter-hello.webp" width="638" height="478" alt="&quot;hello&quot; written with a textured gradient pencil" loading="lazy" decoding="async"></div><figcaption>Beginnings of the glitter pencil: play in the playground</figcaption></figure>
+        <figure><div class="pj-media"><img src="images/pencil-box/pencil-box-glitter-question.webp" width="900" height="675" alt="Screenshot of a question to Claude, asking if a drawing like the word &quot;hello&quot; could be animated to give a little wobble when the user puts down the pencil." loading="lazy" decoding="async"></div><figcaption>A follow-up question to Claude, which led to exploring wobbles and jumps</figcaption></figure>
+      </div>
+      <figure class="pj-block pj-pair" data-stack>
+        <div class="pj-pair__frame" style="--pair: 2 / 1">
+          <div class="pj-pair__half" style="left: 0; width: 50%; clip-path: polygon(-4px -4px, 100.000% -4px, 100.000% calc(100% + 4px), -4px calc(100% + 4px)); --box: 1.0000"><div class="pj-media"><img src="images/pencil-box/pencil-box-glitter-tuning.webp" width="900" height="899" alt="Screenshot of the tuning panel for my glitter pencil, with options for adjusting colour, sparkle animation and jump or wobble animation." loading="lazy" decoding="async"></div></div>
+          <div class="pj-pair__half" style="left: 50%; width: 50%; clip-path: polygon(0.000% -4px, calc(100% + 4px) -4px, calc(100% + 4px) calc(100% + 4px), 0.000% calc(100% + 4px)); --box: 1.0000"><div class="pj-media"><video class="pj-video" src="videos/pencil-box/pencil-box-heart-glitter.mp4" poster="videos/pencil-box/pencil-box-heart-glitter-poster.jpg" width="1012" height="760" preload="none" muted loop playsinline aria-label="The glitter pencil drawing a heart. The heart bounces after it is drawn."></video></div></div>
+          <svg class="pj-pair__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="0" x2="50" y2="100" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <figcaption>Evolution of the glitter pencil: my tuning control selection and the resulting animation</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="pj-section" id="pb-refining" aria-labelledby="pb-refining-h">
+      <div class="pj-col">
+        <p class="pj-label pj-kicker"><span>3.0</span>Refining the design</p>
+        <h2 id="pb-refining-h"><b>Shaping the set</b></h2>
+      <p class="pj-text">While exploring ideas for my pencils, I was also working on the design of their box. I started with a sketch which I then traced as a vector in Figma, refining the colour palette to match the blue, yellow and magenta of my favourite glitter pencil.</p>
+      <figure class="pj-block pj-pair">
+        <div class="pj-pair__frame" style="--pair: 16 / 9">
+          <div class="pj-pair__half" style="left: 0; width: 52.5%; clip-path: polygon(-4px -4px, 100.000% -4px, 82.857% calc(100% + 4px), -4px calc(100% + 4px)); --box: 0.9333"><div class="pj-media"><img src="images/pencil-box/pencil-box-box-sketch.webp" width="945" height="1012" alt="Composite image: coloured pencil sketch of the box lid on paper and the vector lid in Figma. The lid design features the word PENCILS in the middle framed by a flower chain inner border and a dotted outer border." loading="lazy" decoding="async"></div></div>
+          <div class="pj-pair__half" style="left: 43.5%; width: 56.5%; clip-path: polygon(15.929% -4px, calc(100% + 4px) -4px, calc(100% + 4px) calc(100% + 4px), 0.000% calc(100% + 4px)); --box: 1.0044"><div class="pj-media"><img src="images/pencil-box/pencil-box-box-vector.webp" width="792" height="788" alt="" loading="lazy" decoding="async"></div></div>
+          <svg class="pj-pair__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="52.5" y1="0" x2="43.5" y2="100" vector-effect="non-scaling-stroke"/></svg>
+        </div>
+        <figcaption>From coloured pencil sketch to vector pencil box</figcaption>
+      </figure>
+      <p class="pj-text">In turn, the box began to inspire the design of the pencils. The set was coming together nicely, with the stars, bubbles and glitter pencils now all feeling like they belonged in the box.<br><br>However, I was missing a pencil that would really tie the set to the box. I looked back to my original list of ideas and realised I had just the one, a flower pencil that draws a bud and the flower grows. What if I had a pencil that drew the box's flower chain springing to life?</p>
+      <figure class="pj-block">
+        <div class="pj-media is-framed" style="--frame: 32 / 9"><video class="pj-video" src="videos/pencil-box/pencil-box-flower-pencil.mp4" poster="videos/pencil-box/pencil-box-flower-pencil-poster.jpg" width="1448" height="408" preload="none" muted loop playsinline aria-label="The flower pencil drawing a flower chain that blooms" style="width:calc(100.000% + 4px);height:calc(100.184% + 4px);left:calc(0.000% - 2px);top:calc(-0.092% - 2px)"></video></div>
+        <figcaption>The finished flower pencil</figcaption>
+      </figure>
+      <figure class="pj-block pj-row pj-row--2">
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-figma-flower-layers.webp" width="781" height="586" alt="Figma layers panel and a close up of a flower vector with its anchor points selected" loading="lazy" decoding="async"></div>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-figma-flower-chains.webp" width="576" height="432" alt="Two vector drawings of the flower chain with blue leaves and magenta and yellow flowers" loading="lazy" decoding="async"></div>
+        <figcaption>Preparing for the animation sequence in Figma, creating two versions of the flower chain: 'closed' and 'open'</figcaption>
+      </figure>
+      <p class="pj-text">To create the flower chain animation, I drew on previous experience animating SVGs with CSS. I made two copies of my vector drawing with matching layer names, then adjusted the anchor points on one so its flowers were closed. Because the open and closed flowers had the same layer names, they could be instructed in code to animate seamlessly from one state to the other. I then refined the animation’s details and flow using a combination of prompts and tuning in the Claude playground.<br><br>This technique gave me the basis for the final pencil in my magic set, the birds pencil. At the start of the project what I’d pictured with a bird flying off had felt a bit of a pipe dream. So too had another idea, a pencil with sound. Now I thought why not try both?</p>
+      <figure class="pj-block">
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-swallows.svg" width="526" height="131" alt="Five vector drawings of blue swallows showing a flight sequence" loading="lazy" decoding="async"></div>
+        <figcaption>Wing positions in Figma, ready to animate: each bird in the sequence is a copy of the first with the wings' anchor points adjusted</figcaption>
+      </figure>
+      <figure class="pj-block pj-row pj-row--2">
+        <div class="pj-media is-thick"><img src="images/pencil-box/pencil-box-qa-sound-question.webp" width="900" height="675" alt="A thought shared with Claude querying whether a pencil with sound is too complicated or heavy." loading="lazy" decoding="async"></div>
+        <div class="pj-media is-thick"><img src="images/pencil-box/pencil-box-qa-sound-answer.webp" width="900" height="674" alt="Claude&#x27;s answer about how the birdsong is made, reading &quot;How it&#x27;s made: the song is generated by the browser from short pitch-sweeping tones, so there are no sound files to download, and it adds almost nothing to the page or its frame rate. It only starts once someone presses on the paper with the Birds pencil (browsers require that), and it pauses if they switch tabs.&quot;" loading="lazy" decoding="async"></div>
+        <figcaption>Q&amp;A with Claude: I wanted to ensure all my files and animations were as lightweight as possible</figcaption>
+      </figure>
+      <figure class="pj-block">
+        <div class="pj-media is-video" style="--frame: 1280 / 720"><video class="pj-video" src="videos/pencil-box/pencil-box-bird-pencil.mp4" poster="videos/pencil-box/pencil-box-bird-pencil-poster.jpg" width="1280" height="720" preload="none" muted loop playsinline aria-label="The bird pencil drawing swallows that swoop away" data-sound></video></div>
+        <figcaption>And it works! My final pencil with swooping swallows and birdsong</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="pj-section" id="pb-showcase" aria-labelledby="pb-showcase-h">
+      <div class="pj-col">
+        <p class="pj-label pj-kicker"><span>4.0</span>Design showcase</p>
+        <h2 id="pb-showcase-h"><b>The finished box</b></h2>
+      <p class="pj-text">My completed Pencil Box contains five pencils, each with its own character.</p>
+      <div class="pj-block pj-row pj-row--5">
+        <figure><div class="pj-media"><img src="images/pencil-box/pencil-box-pencil-glitter.webp" width="360" height="360" alt="Swatches for my final five pencils: the palette features warm bright blue, magenta and yellow tones with accents of soft pink, coral and peach" loading="lazy" decoding="async"></div><figcaption><b>Glitter</b> shimmers and jumps</figcaption></figure>
+        <figure><div class="pj-media"><img src="images/pencil-box/pencil-box-pencil-stars.webp" width="360" height="360" alt="" loading="lazy" decoding="async"></div><figcaption><b>Stars</b> sparkle and twinkle</figcaption></figure>
+        <figure><div class="pj-media"><img src="images/pencil-box/pencil-box-pencil-bubbles.webp" width="360" height="360" alt="" loading="lazy" decoding="async"></div><figcaption><b>Bubbles</b> float and pop</figcaption></figure>
+        <figure><div class="pj-media"><img src="images/pencil-box/pencil-box-pencil-flowers.webp" width="350" height="350" alt="" loading="lazy" decoding="async"></div><figcaption><b>Flowers</b> flow and bloom</figcaption></figure>
+        <figure><div class="pj-media"><img src="images/pencil-box/pencil-box-pencil-birds.webp" width="322" height="323" alt="" loading="lazy" decoding="async"></div><figcaption><b>Birds</b> swoop and sing</figcaption></figure>
+      </div>
+      <figure class="pj-block" data-nocap>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-lid-desktop.webp" width="1800" height="1012" alt="Three images of the final pencil box design, including a landscape lid layout for desktop, a portrait layout for mobile, and a view of the box open full screen on a phone, with a flower chain drawn" loading="lazy" decoding="async"></div>
+      </figure>
+      <figure class="pj-block pj-row pj-row--2">
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-lid-phone.webp" width="900" height="1125" alt="" loading="lazy" decoding="async"></div>
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-phone-open-flowers.webp" width="900" height="1125" alt="" loading="lazy" decoding="async"></div>
+        <figcaption>I created two layout designs for the lid, one for desktop and one for mobile. On phones, the open box expands to fill the screen.</figcaption>
+      </figure>
+      <figure class="pj-block">
+        <div class="pj-media is-video" style="--frame: 1600 / 900"><video class="pj-video" src="videos/pencil-box/pencil-box-showcase.mp4" poster="videos/pencil-box/pencil-box-showcase-poster.jpg" width="1600" height="900" preload="none" muted loop playsinline aria-label="The pencil box open on a laptop, drawing with all five pencils"></video></div>
+        <figcaption>The pencils in action!</figcaption>
+      </figure>
+      <p class="pj-text">Try the pencils yourself and have fun!</p>
+      <p class="pj-block pj-buttons"><a class="cta-button" href="index.html#pbCard" data-no-slide>Try the pencil box</a></p>
+      </div>
+    </section>
+
+    <section class="pj-section" id="pb-future" aria-labelledby="pb-future-h">
+      <div class="pj-col">
+        <p class="pj-label pj-kicker"><span>5.0</span>Future</p>
+        <h2 id="pb-future-h"><b>What comes next?</b></h2>
+      <p class="pj-text">Working on the Pencil Box has opened up lots of future ideas, from themed pencil sets that create little worlds, like <i>Under the Sea</i> or <i>In the Jungle</i>, to drawings that take on a life of their own, like a swallow flying out of the box and making a home somewhere else on the page.</p>
+      <!-- Sketchbook photo for "What comes next?": not added yet. When it's ready, save it as
+           images/pencil-box/pencil-box-next-sketch.webp (about 1800px wide) and replace this comment with:
+      <figure class="pj-block">
+        <div class="pj-media"><img src="images/pencil-box/pencil-box-next-sketch.webp" width="1800" height="1350" alt="TODO" loading="lazy" decoding="async"></div>
+      </figure>
+      -->
+      <p class="pj-block pj-buttons"><a class="cta-button" href="index.html#pbCard" data-no-slide>Try the pencil box</a></p>
+      </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                         <p class="footer-contact">
+    <strong>Keep in touch</strong><br>
+    <a href="mailto:fionajcowie@gmail.com">fionajcowie@gmail.com</a> | 
+    <a href="https://www.linkedin.com/in/fionajcowie" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle;">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+    </a>
+</p>
+                <p class="footer-copyright">
+                    Design, content and illustrations<br>
+                    © Fiona Cowie 2026
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="project.js?v=2026-12-16a" defer></script>
+</body>
+</html>

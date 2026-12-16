@@ -1,0 +1,714 @@
+/* ==========================================================================================
+   Postcard from Edinburgh · Play section card + its share sheet
+   Every rule is scoped to .pc-card / .pc-sheet / .pc-page (all classes start with "pc-"),
+   so nothing here can change the rest of the site. Colours, focus ring, hover and buttons match styles.css.
+   ========================================================================================== */
+.pc-card,
+.pc-sheet {
+    --pc-ink: #000000;
+    --pc-muted: rgba(0, 0, 0, 0.75);
+    --pc-chip: #FBF9F5;
+    --pc-hover: linear-gradient(135deg, #FFC9C7 0%, #FCDEDA 100%);
+    --pc-edge: clamp(1.5px, 0.17vw, 2.5px);
+    --pc-grow: clamp(1px, 0.14vw, 2px);
+    --pc-focus: #FF5D3C;
+    --pc-night: #002344;
+}
+
+/* ---------- the card ---------- */
+/* Its two colours are set by postcard.js (they follow the sky choice) and crossfade here */
+@property --pc-bg1 { syntax: '<color>'; inherits: false; initial-value: #CFEDEB; }
+@property --pc-bg2 { syntax: '<color>'; inherits: false; initial-value: #6AA8F7; }
+/* a registered length, so a calc() strip (the received view's) reaches postcard.js as plain pixels */
+/* the sky's glow and horizon colours, for the glass controls; registered so they fade with the sky */
+@property --pc-shade { syntax: '<color>'; inherits: true; initial-value: #031830; }
+@property --pc-sky-a { syntax: '<color>'; inherits: true; initial-value: #ADFFE5; }
+@property --pc-sky-b { syntax: '<color>'; inherits: true; initial-value: #88CEC6; }
+@property --pc-strip { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+/* A full-width band: it runs edge to edge of the window, whatever container it sits in */
+.pc-card {
+    --pc-strip: 0px;                       /* dark ground under the skyline for the controls (big screens, below) */
+    --pc-side: clamp(16px, 4vw, 64px);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: clamp(20px, 3vw, 32px);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: clamp(24px, 3.5vw, 40px) var(--pc-side) clamp(28px, 3.5vw, 44px);
+    background: linear-gradient(135deg, var(--pc-bg1), var(--pc-bg2));
+    transition: --pc-bg1 1.2s ease, --pc-bg2 1.2s ease, --pc-sky-a 1.2s ease, --pc-sky-b 1.2s ease, --pc-shade 1.2s ease;
+}
+
+/* grain over the card's colour (a still tile made once by postcard.js) */
+.pc-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--pc-card-grain, none);
+    background-size: var(--pc-grain-size, 128px);
+    mix-blend-mode: soft-light;
+    opacity: var(--pc-grain, 0.35);
+}
+
+/* the black frame round the postcard: the case study cards' outline (5px, 19 Nov) */
+.pc-card.pc-framed .pc-postcard {
+    box-shadow: 0 0 0 5px var(--pc-ink);
+}
+
+/* sized like the rest of the home page: label as the case-study meta text, title as the About card headings */
+.pc-head { text-align: center; }
+
+.pc-label {
+    font-size: clamp(16px, 1.39vw, 20px);
+    line-height: 1.4;
+}
+
+.pc-title {
+    margin-top: 4px;
+    font-size: clamp(26px, 2.1vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.pc-body {
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+}
+
+/* ---------- the postcard ---------- */
+.pc-postcard {
+    width: min(100%, 840px);
+    aspect-ratio: 3 / 2;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--pc-night);
+    isolation: isolate;
+    contain: layout paint;
+    cursor: pointer;
+}
+
+.pc-postcard > .pc-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.pc-postcard > :is(.pc-base, .pc-lift, .pc-pale, .pc-glow, .pc-band, .pc-dark, .pc-stars) {
+    clip-path: inset(0 0 var(--pc-clip, 0px) 0);
+}
+
+.pc-lift { opacity: 0.2; }
+.pc-dark { mix-blend-mode: multiply; }
+.pc-glow, .pc-fly, .pc-dark, .pc-grain, .pc-flecks, .pc-twinkle { pointer-events: none; }
+.pc-grain { mix-blend-mode: soft-light; background-repeat: repeat; }
+.pc-art text { font-family: "Flamenco", Georgia, serif; font-weight: 300; }
+
+/* the artist's credit, printed small on the dark ground like a real postcard's credit line */
+.pc-postcard { container-type: inline-size; }
+.pc-postcard > .pc-credit {
+    position: absolute;
+    right: 12px;
+    bottom: calc(var(--pc-strip) + 10px);   /* narrow postcards: just above the controls' strip */
+    z-index: 1;
+    margin: 0;
+    font-size: clamp(9px, 1.3cqw, 12px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    opacity: 0.6;
+    pointer-events: none;
+}
+.pc-postcard > .pc-credit[hidden] { display: none; }
+/* wide postcards: in line with the controls, in the strip's bottom-right corner (10px up when there is no strip) */
+@container (min-width: 1080px) {
+    .pc-postcard > .pc-credit { right: 24px; bottom: max(10px, calc(var(--pc-strip) / 2 - 0.5em)); }
+}
+.pc-postcard.pc-recording { cursor: progress; }
+
+/* ---------- controls under the postcard ---------- */
+.pc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    width: min(100%, 840px);
+}
+
+.pc-card button,
+.pc-sheet button,
+.pc-card input,
+.pc-sheet input {
+    font-family: inherit;
+}
+
+.pc-swatches {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.pc-swatch {
+    all: unset;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px var(--pc-chip);
+    transition: all 0.3s ease;
+}
+
+.pc-swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--pc-chip), 0 0 0 2px var(--pc-ink); }
+.pc-swatch:hover { transform: scale(1.02); box-shadow: inset 0 0 0 3px var(--pc-chip), 0 0 0 var(--pc-edge) var(--pc-ink); }
+
+.pc-field {
+    display: grid;
+    gap: 6px;
+    width: min(380px, 100%);
+}
+
+.pc-field-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 0 5px 0 20px;
+    background: var(--pc-chip);
+    border: var(--pc-edge) solid var(--pc-ink);
+    border-radius: 999px;
+    transition: all 0.3s ease;
+}
+
+.pc-field-row:focus-within { outline: 2px solid var(--pc-focus); outline-offset: 2px; }
+.pc-field-row:hover { box-shadow: 0 0 0 var(--pc-grow) var(--pc-ink); }
+
+.pc-field-row input {
+    all: unset;
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px; /* 16px stops iPhones zooming into the field */
+    color: var(--pc-ink);
+}
+
+.pc-field-row input::placeholder { color: rgba(0, 0, 0, 0.45); opacity: 1; }
+.pc-field-row input:focus-visible { outline: none; }
+
+.pc-send {
+    all: unset;
+    cursor: pointer;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--pc-ink);
+    color: #fff;
+    border: var(--pc-edge) solid var(--pc-ink);
+    transition: all 0.3s ease;
+}
+
+.pc-send:not(:disabled):hover { background: var(--pc-hover); color: var(--pc-ink); transform: scale(1.02); }
+.pc-send:disabled { background: rgba(0, 0, 0, 0.18); border-color: transparent; color: #fff; cursor: default; }
+.pc-send.pc-sent svg { animation: pc-launch 0.5s ease-in; }
+
+@keyframes pc-launch { to { transform: translate(10px, -10px); opacity: 0; } }
+
+.pc-help {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 20px;
+    font-size: 14px;
+    color: var(--pc-muted);
+    transition: opacity 0.25s;
+}
+
+.pc-help.pc-quiet { opacity: 0; }
+.pc-count { font-size: 12px; font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: right; }
+
+.pc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* the Share button: a pill as wide as the three sky buttons (3 × 40 + 2 × 10), so the field sits centred between them */
+.pc-share {
+    all: unset;
+    cursor: pointer;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 140px;
+    height: 40px;                 /* the same height as the sky buttons */
+    margin-top: 4px;              /* centred on the field, like the sky buttons */
+    box-sizing: border-box;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--pc-chip);
+    border: var(--pc-edge) solid var(--pc-ink);
+    color: var(--pc-ink);
+    font-family: inherit;
+    font-weight: var(--pc-label-weight, 500);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: all 0.3s ease;
+}
+
+/* fills from the left while the video is being made */
+.pc-share::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--pc-hover);
+    transform-origin: left center;
+    transform: scaleX(var(--pc-p, 0));
+}
+
+.pc-share:hover { background: var(--pc-hover); box-shadow: 0 0 0 var(--pc-grow) var(--pc-ink); transform: scale(1.02); }
+.pc-share svg { width: 16px; height: 16px; flex: none; }
+.pc-share[aria-busy="true"] { cursor: progress; }
+
+:is(.pc-swatch, .pc-send, .pc-share, .pc-btn):focus-visible { outline: 2px solid var(--pc-focus); outline-offset: 2px; }
+
+/* ---------- size: as large as the screen allows ---------- */
+.pc-card {
+    --pc-w: calc(100vw - 2 * var(--pc-side));
+    --pc-strip: 130px;                     /* phones: two rows of controls on the ground */
+}
+.pc-postcard {
+    width: var(--pc-w);
+    height: calc(var(--pc-w) / var(--pc-phone-ratio, 0.75) + var(--pc-strip));   /* phones: 3:4 sky + the strip */
+    aspect-ratio: auto;
+}
+@media (min-width: 601px) {
+    /* As large as fits, but never wider than 1200px, and the sky never wider than 2 : 1 (so it stays a postcard,
+       not a letterbox); on a big screen the sky is about 1.75 : 1 */
+    .pc-card {
+        --pc-strip: 88px;                  /* postcard.js reads this and adds that much ground below the skyline */
+        --pc-room: 192px;                  /* heading + the card's padding, so heading and postcard fit one screen */
+        min-height: 100svh;                /* the band fills the screen once the top bar slides away; postcard centred in it */
+        align-content: center;
+        --pc-w: max(min(calc(100vw - 2 * var(--pc-side)), 1200px, calc((100svh - var(--pc-room) - var(--pc-strip)) * 2)),
+                    min(calc(100vw - 2 * var(--pc-side)), 560px));
+    }
+    .pc-postcard { height: min(calc(var(--pc-w) / 1.75 + var(--pc-strip)), max(calc(100svh - var(--pc-room)), 380px)); }
+}
+
+/* ---------- the controls sit on the postcard's dark ground, centred in the strip ---------- */
+.pc-body > .pc-postcard,
+.pc-body > .pc-controls { grid-area: 1 / 1; }
+.pc-body > .pc-controls {
+    z-index: 2;
+    align-self: end;
+    align-items: center;
+    width: calc(var(--pc-w) - 32px);
+    margin-bottom: 18px;
+    row-gap: 10px;
+}
+.pc-swatches, .pc-share { margin-top: 0; }
+.pc-field { position: relative; }
+
+/* night glass: light, translucent controls that sit in the night rather than on top of it */
+.pc-field-row {
+    height: 44px;                          /* phones: a comfortable finger-sized target */
+    padding: 0 4px 0 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.pc-field-row:hover { box-shadow: none; border-color: rgba(255, 255, 255, 0.9); }
+.pc-field-row input { color: #fff; }
+.pc-field-row input::placeholder { color: rgba(255, 255, 255, 0.62); }
+.pc-send { width: 34px; height: 34px; background: #fff; color: #0A1F3A; border: 0; }
+.pc-send:disabled { background: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.55); }
+.pc-send:not(:disabled):hover { background: var(--pc-sky-hi, var(--pc-hover)); color: #0A1F3A; transform: scale(1.04); }
+.pc-share {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+.pc-share:hover { background: var(--pc-sky-hi, var(--pc-hover)); border-color: transparent; color: #0A1F3A; box-shadow: none; }
+.pc-body > .pc-controls .pc-share[aria-busy="true"] { background: rgba(255, 255, 255, 0.82); color: #0A1F3A; border-color: transparent; }
+.pc-body > .pc-controls .pc-swatch { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.pc-body > .pc-controls .pc-swatch:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
+.pc-body > .pc-controls .pc-swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 0 3px #0A1F3A, 0 0 0 5px #fff; }
+
+/* focus on the night ground: a white ring (the site's coral ring stays everywhere else) */
+.pc-body > .pc-controls .pc-swatch:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* the field and SHARE: their own edge turns solid white and 2px (one clean line, no gap and no second ring) */
+.pc-body > .pc-controls .pc-field-row:focus-within,
+.pc-body > .pc-controls .pc-share:focus-visible { outline: none; border-color: #fff; box-shadow: inset 0 0 0 1px #fff; background: rgba(255, 255, 255, 0.16); }
+.pc-body > .pc-controls .pc-send:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.pc-body > .pc-controls .pc-share:focus-visible:hover { background: var(--pc-sky-hi, var(--pc-hover)); color: #0A1F3A; }
+
+/* SHARE lights up in the chosen sky's own pastel (set by postcard.js), and fills with it while the video is made */
+.pc-body > .pc-controls .pc-share::before { background: var(--pc-sky-hi, var(--pc-hover)); }
+
+/* ---------- liquid glass (12 Nov, v28: crisper and more delicate) ----------
+   Inspired by iOS's glass buttons: clear glass with a faint wash of the chosen sky, the stars softly blurred behind,
+   and a fine, crisp rim that catches the light at the top-left and bottom-right. No soft shadows (they blur the edge).
+   Add .pc-flat to the card for the earlier "night glass" look. */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls { --g-a: var(--pc-sky-a); --g-b: var(--pc-sky-b); }
+.pc-card:not(.pc-flat) .pc-body > .pc-controls :is(.pc-field-row, .pc-share) {
+    position: relative;
+    border-color: transparent;
+    /* an even, slightly brighter glass with a wash of the sky */
+    background: linear-gradient(color-mix(in srgb, var(--g-a) 14%, rgba(255, 255, 255, 0.08)), color-mix(in srgb, var(--g-a) 10%, rgba(255, 255, 255, 0.06)));
+    -webkit-backdrop-filter: blur(12px) saturate(150%) brightness(1.12);
+            backdrop-filter: blur(12px) saturate(150%) brightness(1.12);
+    /* the light on the edge, as on iOS: a bright hairline along the top and the bottom, the ends barely lit,
+       a faint sheen just inside the top, and a very faint dark line just outside */
+    --g-edge:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -1px 0 color-mix(in srgb, var(--g-a) 45%, rgba(255, 255, 255, 0.3)),
+        inset 1px 0 0 rgba(255, 255, 255, 0.1),
+        inset -1px 0 0 rgba(255, 255, 255, 0.1),
+        inset 0 8px 8px -8px rgba(255, 255, 255, 0.12),
+        0 0 0 0.5px rgba(0, 6, 20, 0.45);
+    box-shadow: var(--g-edge);
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.pc-card:not(.pc-flat) .pc-body > .pc-controls :is(.pc-field-row, .pc-share) { isolation: isolate; }
+/* a little of the postcard's grain in the glass, behind the words (CARD.glassGrain) */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls :is(.pc-field-row, .pc-share)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--pc-card-grain, none);
+    background-size: var(--pc-grain-size, 160px);
+    opacity: calc(var(--pc-glass-grain, 0.35) * 0.16);   /* 1 ≈ the grain the card shows */
+    pointer-events: none;
+}
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-field-row input::placeholder { color: rgba(255, 255, 255, 0.68); }
+/* the field on hover: a little more sky in the glass */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-field-row:hover {
+    background: linear-gradient(170deg, color-mix(in srgb, var(--g-a) 22%, transparent), color-mix(in srgb, var(--g-b) 10%, transparent));
+}
+/* SHARE on hover: filled with the sky's own pastel, navy words (as before) */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-share:hover { background: var(--pc-sky-hi, var(--pc-hover)); color: #0A1F3A; transform: scale(1.02); }
+/* SHARE always carries the sky's pastel (19 Nov, Fiona: lifts things); hover = a deeper version of it that grows a
+   little, like the site's buttons. Only the pastel layer grows (by 2px each side, no scaling), so the lettering never
+   moves or softens (scaling text blurred it on standard-resolution monitors). */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-share:not([aria-busy="true"]) {
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;                     /* so the pastel can grow past the edge */
+    color: #0A1F3A;
+    -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;   /* navy on pastel: normal smoothing */
+}
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-share:not([aria-busy="true"])::after {
+    display: block;
+    inset: 0;
+    background: var(--pc-sky-hi, var(--pc-hover));
+    opacity: 1;
+    box-shadow: var(--g-edge);
+    transition: inset 0.3s ease, box-shadow 0.3s ease;
+}
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-share:not([aria-busy="true"]):hover { background: transparent; box-shadow: none; transform: none; }
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-share:not([aria-busy="true"]):hover::after {
+    inset: -2px;
+    box-shadow: var(--g-edge), inset 0 0 0 999px rgba(10, 31, 58, 0.14);
+}
+/* focus: the rim becomes an even, softer white line (60%), 1.5px */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls :is(.pc-field-row:focus-within, .pc-share:focus-visible) {
+    outline: none;
+    /* one even line: the glass's own edge lit all the way round (no second ring outside it) */
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.62), inset 0 8px 8px -8px rgba(255, 255, 255, 0.12);
+}
+/* while the video is made: the glass fills with the sky from the left, words in navy */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-share[aria-busy="true"] { background: rgba(255, 255, 255, 0.78); color: #0A1F3A; }
+
+/* the send button: a small bead of the sky's glow, navy arrow; faint glass until there's something to send */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-send {
+    background: linear-gradient(160deg, color-mix(in srgb, var(--g-a) 55%, #fff), var(--g-a));
+    color: #0A1F3A;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-send:not(:disabled):hover { background: var(--pc-sky-hi, var(--pc-hover)); transform: scale(1.04); }
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-send:disabled {
+    background: color-mix(in srgb, var(--g-a) 10%, rgba(255, 255, 255, 0.06));
+    color: rgba(255, 255, 255, 0.55);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-send:focus-visible { outline: 1.5px solid rgba(255, 255, 255, 0.6); outline-offset: 2px; }
+
+/* the sky buttons: plain skies with a fine rim; the chosen one a soft, thin ring with a navy gap */
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-swatch { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-swatch:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-swatch[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), 0 0 0 3px #0A1F3A, 0 0 0 4.5px rgba(255, 255, 255, 0.65);
+}
+.pc-card:not(.pc-flat) .pc-body > .pc-controls .pc-swatch:focus-visible { outline: 1.5px solid rgba(255, 255, 255, 0.6); outline-offset: 6px; }
+
+/* light text on dark: Macs draw it bolder than dark-on-light, so use the thinner smoothing there,
+   which keeps every label the same regular weight to the eye */
+.pc-body > .pc-controls,
+.pc-btn.pc-save, .pc-btn.pc-share-video, a.pc-btn.pc-own { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* phones: sky buttons and SHARE on the first row, the field across the second; the hint is for screen readers only */
+@media (max-width: 600px) {
+    .pc-field { flex: 1 1 100%; order: 3; width: 100%; }
+    .pc-body > .pc-controls { justify-content: space-between; }
+    .pc-help { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* big screens: one row, 40px tall like the sky buttons; the hint hangs just under the field */
+@media (min-width: 601px) {
+    .pc-body > .pc-controls {
+        width: auto;
+        flex-wrap: nowrap;
+        margin-bottom: calc((var(--pc-strip) - 40px) / 2);
+    }
+    .pc-field { width: clamp(260px, calc(var(--pc-w) - 380px), 420px); }   /* narrower on small postcards, so the row always fits */
+    .pc-field-row { height: 40px; }
+    .pc-send { width: 30px; height: 30px; }
+    .pc-help { position: absolute; top: calc(100% + 3px); left: 0; right: 0; font-size: 13px; line-height: 1.2; color: rgba(255, 255, 255, 0.72); }
+}
+
+/* ---------- buttons in the share window and the received view: pills, like the postcard's controls ---------- */
+.pc-btn {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: transparent;
+    border: clamp(2px, 0.21vw, 3px) solid #000;   /* the site's CTA border (19 Nov) */
+    color: #000;
+    font-family: inherit;
+    font-weight: var(--pc-label-weight, 500);
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.pc-btn:not(:disabled):hover { background: var(--pc-sky-hi, var(--pc-hover)); border-color: #000; color: #000; box-shadow: 0 0 0 1px #000; }   /* the site's CTA hover, scaled to these smaller buttons: the border grows by 1px; no scaling, so the text stays crisp */
+.pc-btn:focus-visible { outline: 2px solid var(--pc-focus, #FF5D3C); outline-offset: 2px; }   /* the site's coral focus ring */
+.pc-btn:disabled { opacity: 0.4; cursor: default; }
+.pc-btn[hidden] { display: none; }
+/* the main action, and "Write your own" on the received view: the navy pill */
+.pc-btn.pc-save, .pc-btn.pc-share-video, a.pc-btn.pc-own { background: #0A1F3A; border-color: #000; color: #fff; text-decoration: none; }
+.pc-btn.pc-save:focus-visible, .pc-btn.pc-share-video:focus-visible, a.pc-btn.pc-own:focus-visible { outline: 2px solid var(--pc-focus, #FF5D3C); outline-offset: 2px; }
+
+/* ---------- shared view: someone opened a postcard link (postcard.html only) ---------- */
+.pc-viewer-bar { display: none; }
+.pc-card.pc-viewer .pc-head,
+.pc-card.pc-viewer .pc-controls { display: none; }
+.pc-card.pc-viewer { align-content: center; --pc-room: 290px; }
+/* The received postcard has a fixed shape whatever the window, with a band of dark ground under the skyline
+   (no controls on it). Phones: the 3:4 sky + ground, about 3:5. Laptops: 16:10, a 16:9 sky + ground. */
+.pc-card.pc-viewer { --pc-strip: calc(var(--pc-w) * 0.3); }
+.pc-card.pc-viewer .pc-postcard > .pc-credit { right: 16px; bottom: 14px; }   /* tucked in the corner */
+@media (min-width: 601px) {
+    .pc-card.pc-viewer {
+        --pc-w: max(min(calc(100vw - 2 * var(--pc-side)), 1200px, calc((100svh - var(--pc-room)) * 1.6)),
+                    min(calc(100vw - 2 * var(--pc-side)), 560px));
+        --pc-strip: calc(var(--pc-w) * 0.0625);
+    }
+    .pc-card.pc-viewer .pc-postcard { height: calc(var(--pc-w) / 1.6); }
+    .pc-card.pc-viewer .pc-postcard > .pc-credit { right: 20px; bottom: 16px; }
+}
+.pc-card.pc-viewer .pc-viewer-bar { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.pc-viewer-bar p { font-size: clamp(18px, 1.6vw, 22px); }
+
+/* postcard.html: who made it, and the way into the portfolio */
+.pc-byline {
+    font-size: clamp(14px, 1.11vw, 16px);
+    color: var(--pc-muted);
+    text-align: center;
+}
+.pc-byline a {
+    color: var(--pc-ink);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+.pc-byline a { padding: 2px 8px; margin: -2px -8px; border-radius: 999px; transition: background 0.3s ease; }
+/* hover: the chosen sky's pastel behind the words, like SHARE (coral didn't read on the coloured band) */
+.pc-byline a:hover,
+.pc-byline a:focus-visible { background: var(--pc-sky-hi, var(--pc-hover)); color: #0A1F3A; }
+.pc-byline a:focus-visible { outline: 2px solid #0A1F3A; outline-offset: 2px; }
+
+/* ---------- the share sheet ---------- */
+.pc-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 200; /* above the site's fixed nav (100) */
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(20, 18, 30, 0.55);
+    font-family: 'Jost', sans-serif;
+    color: var(--pc-ink);
+}
+
+.pc-sheet[hidden] { display: none; }
+
+.pc-sheet-card {
+    display: grid;
+    gap: 14px;
+    width: min(560px, 100%);
+    max-height: calc(100svh - 32px);
+    overflow: auto;
+    padding: clamp(18px, 3vw, 28px);
+    border-radius: 16px;
+    background: var(--pc-chip);            /* cream: easiest to read */
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.pc-sheet-card h3 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.pc-sheet-sub { font-size: 13px; font-weight: 700; }
+.pc-sheet-note { font-size: 13px; color: var(--pc-muted); }
+.pc-sheet-note:empty { display: none; }
+.pc-sheet-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.pc-sheet-card { grid-template-columns: minmax(0, 1fr); }   /* never wider than the screen: the link field shrinks instead */
+@media (max-width: 600px) {
+    .pc-sheet .pc-btn { padding: 0 16px; font-size: 14px; }
+    .pc-sheet-actions { justify-content: center; }
+}
+
+.pc-linkrow { display: flex; gap: 8px; }
+
+.pc-link {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border: clamp(2px, 0.21vw, 3px) solid #000;   /* matches the buttons beside it */
+    border-radius: 999px;
+    background: #fff;
+    color: #0A1F3A;
+    font-size: 14px;
+}
+.pc-link:focus-visible { outline: 2px solid var(--pc-focus, #FF5D3C); outline-offset: 2px; }
+
+.pc-sheet-media {
+    position: relative;
+    width: min(100%, calc(52svh * var(--pc-arn, 1.5)));   /* exactly the video's shape: no bars round a portrait one */
+    aspect-ratio: var(--pc-ar, 3 / 2);
+    margin: 0 auto 6px;                    /* a little more room above the buttons */
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--pc-night);
+}
+
+.pc-sheet-media > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.pc-sheet-media .pc-making {
+    inset: auto 0 0 0;
+    height: auto;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(0, 20, 40, 0.7));
+}
+
+/* ---------- postcard.html: the page a shared link opens ---------- */
+/* One full-screen card, edge to edge, with the FC logo inside it (it scrolls with the page, never over the title) */
+.pc-page { padding: 0; }
+.pc-page .container { max-width: none; padding: 0; }
+
+/* Two simple pages: the received postcard (?postcard=…) and a fresh one to write (no message in the link).
+   No label or title on either: the postcard and its field explain themselves (a hidden h1 names the page). */
+.pc-page .pc-card {
+    min-height: 100svh;
+    align-content: center;
+    padding-top: calc(clamp(24px, 3.5vw, 40px) + 56px); /* room for the logo */
+}
+
+.pc-page-logo {
+    position: absolute;
+    top: clamp(20px, 3vw, 32px);
+    left: clamp(16px, 4.5vw, 44px); /* lines up with the card's text */
+    z-index: 1;
+    line-height: 1;
+}
+
+@media (min-width: 601px) {
+    /* the logo row and the byline take a little more room on this page */
+    .pc-page .pc-card { --pc-room: 220px; }
+    .pc-page .pc-card.pc-viewer { --pc-room: 290px; }
+}
+
+/* ---------- corners (19 Nov, to try): CARD.corners 'round' (default) | 'sharp' (field, SHARE and the pills) | 'square' (also the sky and send buttons) ----------
+   Square-cornered like the site's own CTA buttons. */
+:is(.pc-card, .pc-sheet).pc-sharp :is(.pc-field-row, .pc-share, .pc-btn, .pc-link),
+:is(.pc-card, .pc-sheet).pc-sharp .pc-byline a,
+.pc-sheet.pc-sharp .pc-sheet-card,
+.pc-sheet.pc-sharp .pc-sheet-media { border-radius: 0; }
+.pc-card.pc-sharp.pc-square :is(.pc-swatch, .pc-send) { border-radius: 0; }
+
+/* square postcard (19 Nov): with sharp corners, the postcard itself is square-cornered like a printed card */
+.pc-card.pc-sharp .pc-postcard { border-radius: 0; }
+
+/* ---------- home page, laptops and up (19 Nov): comfortable space round the postcard ----------
+   The band can be taller than the screen; the postcard keeps its earlier size (it fits one screen with its heading).
+   Generous room above the heading and below the postcard, so nothing feels cramped or cut off while scrolling. */
+@media (min-width: 601px) {
+    .play .pc-card:not(.pc-viewer) {
+        --pc-room: 200px;
+        min-height: 0;
+        padding-top: clamp(56px, 5vw, 80px);
+        padding-bottom: clamp(88px, 8vw, 120px);
+        gap: clamp(28px, 2.5vw, 36px);
+        align-content: start;
+    }
+}
+
+/* the share icon's line weight follows the label weight (CARD.labelWeight), so icon and word look equally heavy */
+.pc-share > svg:not(.pc-ring) path { stroke-width: var(--pc-icon-stroke, 1.7); }
+
+/* ---------- looking through a window (20 Nov, to try): a soft shadow inside the frame, stronger at the top ----------
+   CARD.windowShade sets the strength (0 = off). Above the sky and skyline, below the controls. */
+.pc-postcard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--pc-window, 1);
+    /* mostly from the top (the window's top edge casting it), only a little at the sides, nothing hugging the frame */
+    box-shadow:
+        inset 0 26px 32px -20px color-mix(in srgb, var(--pc-shade, #031830) 92%, transparent),
+        inset 14px 0 22px -16px color-mix(in srgb, var(--pc-shade, #031830) 55%, transparent),
+        inset -14px 0 22px -16px color-mix(in srgb, var(--pc-shade, #031830) 55%, transparent);
+    transition: box-shadow 1.2s ease;
+}
