@@ -445,7 +445,7 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
 .desktop-nav {
     display: flex;
     list-style: none;
-    gap: 0px; /* No gap - nav items will touch each other */
+    gap: 60px; /* Same as the gap between the logo and the first item (.nav-container) */
 }
 
 /* UPDATED: Navigation link styles with invisible bold duplicate technique */
@@ -476,7 +476,7 @@ body:has(.case-study-hero [src*="cs2-cover"]) .pull-quote:hover {
     font-weight: 700;
     font-size: clamp(16px, 1.39vw, 20px);
     visibility: hidden;
-    display: inline-block;
+    display: block; /* Own zero-height line, so each item is only as wide as its bold text */
     height: 0;
     overflow: hidden;
     user-select: none;

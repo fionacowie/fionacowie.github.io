@@ -534,10 +534,19 @@ function scrollToElement(element) {
         const extraOffset = window.innerHeight * 0.3; // Match the scroll spy threshold
         targetPosition = element.offsetTop - navHeight - 8 - extraOffset;
     } else {
-        // For other sections, align section title bottom with nav bottom.
-        // Scrolling down hides the bar (scroll-away nav), so leave a small gap instead of the bar's height.
-        const goingDown = element.offsetTop > window.scrollY;
-        targetPosition = element.offsetTop - (goingDown ? 24 : navHeight + 8);
+        // Sections with a title: land with the same white space above the title as below it
+        const title = element.querySelector(':scope > .container > .section-title');
+        if (title) {
+            const space = parseFloat(getComputedStyle(title).marginBottom);
+            targetPosition = title.getBoundingClientRect().top + window.scrollY - space;
+            // Scrolling down hides the bar (scroll-away nav). Scrolling up shows it, and it stays for
+            // keyboard users, so then leave room for the bar too.
+            const barStays = navElement && navElement.querySelector(':focus-visible');
+            if (targetPosition <= window.scrollY + 4 || barStays) targetPosition -= navHeight;
+        } else {
+            const goingDown = element.offsetTop > window.scrollY;
+            targetPosition = element.offsetTop - (goingDown ? 24 : navHeight + 8);
+        }
     }
     
     // Check user's motion preferences
@@ -576,16 +585,15 @@ function initScrollSpy() {
     if (sections.length === 0 || navLinks.length === 0) return;
 
     function updateActiveNavOnScroll() {
-        const navElement = document.querySelector('.main-nav');
-        const navHeight = navElement ? navElement.offsetHeight : 64;
-        const scrollPosition = window.scrollY + navHeight + 50;
+        // A section becomes current once its top passes the middle of the screen
+        const switchLine = window.innerHeight * 0.5;
         let currentSection = '';
 
         // The most recently passed section that has a nav item
         const sectionsArray = Array.from(sections).reverse();
         for (const section of sectionsArray) {
             if (!document.querySelector(`.nav-link[data-section="${section.id}"]`)) continue;
-            if (scrollPosition >= section.offsetTop) {
+            if (section.getBoundingClientRect().top <= switchLine) {
                 currentSection = section.id;
                 break;
             }
